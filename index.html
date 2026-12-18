@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjgyZWEzYzk5LTA1NmQtNGExYy05MTJkLTMzMTRiMThiNmEwMwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNo5DQ5ev2kxt0mOYwyNeBdrQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6OWM1MTMzMDktZjgwMi00MTlmLWJjOGQtZjZkMDExZDRhMjAzbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaCwmaDnwv6jqDM7Zvtxl5XsAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIAt7GzoyB8aThh83j/GkZqQEohYCXEa4uatNvo0Tni1qpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2i912299+0uPB8UBtSSd3wTAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggENnDGY7kzxkKejh7D6alEZjWwRtMsO43dJUrcJJ5IUBkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo4MmVhM2M5OS0wNTZkLTRhMWMtOTEyZC0zMzE0YjE4YjZhMDMvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZDU5NGEwYy1kMDQ4LTRkOGMtYmE2ZS0yNDg5OGY4NzE0ODhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggC3sbOjIHxpOGHzeP8aRmpASiFgJcRri5q02+jROeLWqiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIPe98HcF37d1ceA8T1LZ9EjKvM6oaZAPGmtaF4o9CNIoomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYINuFh3Xd8xJH9VSUrvMsO7XUA8OzkGtfVh3PsilTVf1VdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#b3262d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="沖繩行程">
+<title>沖繩聖誕行程 12/23–25</title>
+<style>
+:root{--bg:#fbf4e6;--card:#fffdf8;--ink:#2b2420;--sub:#7a6a5c;--red:#b3262d;--green:#1f5a3a;--gold:#c9962b;--line:#e8d9bd;--soft:#f6e9d0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14231b;--card:#1d3126;--ink:#f6ecd6;--sub:#b9ad95;--red:#e8575e;--green:#7fc79a;--gold:#e7b955;--line:#2f4a3a;--soft:#264034}}
+:root[data-theme="dark"]{--bg:#14231b;--card:#1d3126;--ink:#f6ecd6;--sub:#b9ad95;--red:#e8575e;--green:#7fc79a;--gold:#e7b955;--line:#2f4a3a;--soft:#264034}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:var(--gold);opacity:.5;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 16px 110px}
+header{text-align:center;padding:28px 8px 18px}
+header .t{font-size:13px;letter-spacing:.3em;color:var(--gold)}
+header h1{margin:6px 0 4px;font-size:28px;color:var(--red)}
+header p{margin:0;color:var(--sub);font-size:14px}
+.stripe{height:8px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--card) 12px 24px,var(--green) 24px 36px,var(--card) 36px 48px);margin:14px 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+.day>h2{margin:0;padding:12px 16px;font-size:17px;color:#fff;background:var(--green);display:flex;justify-content:space-between;align-items:center}
+.day.hot>h2{background:var(--red)}
+.day>h2 small{font-weight:400;opacity:.9;font-size:12px}
+.body{padding:6px 16px 14px}
+.row{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.time{flex:0 0 58px;font-weight:700;color:var(--red);font-size:15px}
+.what b{display:block}
+.what span{color:var(--sub);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--green);margin-right:4px;font-weight:600}
+.tag.r{color:var(--red)}
+a{color:var(--red);font-weight:600}
+.note{margin-top:8px;padding:10px 12px;background:var(--soft);border-left:4px solid var(--gold);border-radius:8px;font-size:13px}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
+.hotel b{color:var(--green)}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
+  /* procurement */
+  .proc-toolbar { display: flex; gap: 8px; margin-bottom: 8px; }
+  .proc-toolbar:last-of-type { margin-bottom: 0; }
+  .proc-add-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 12px; border-radius: 12px; background: var(--seal); color: var(--paper);
+    font-size: 14px; font-weight: 700; border: none; cursor: pointer; font-family: inherit;
+  }
+  .proc-add-btn svg { width: 16px; height: 16px; }
+  .proc-filter-select {
+    padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font-size: 13px; font-weight: 600; font-family: inherit;
+  }
+  .proc-filter-flex { flex: 1; min-width: 0; }
+  .proc-form-title { font-family: 'Shippori Mincho', serif; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .proc-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .proc-field { display: flex; flex-direction: column; gap: 4px; }
+  .proc-field > span { font-size: 11px; color: var(--muted); }
+  .proc-field input[type="text"], .proc-field input[type="number"] {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper);
+    font-size: 14px; color: var(--ink); font-family: inherit; width: 100%; box-sizing: border-box;
+  }
+  .proc-row { display: flex; gap: 8px; }
+  .proc-checkbox-row { display: flex; align-items: center; gap: 16px; }
+  .proc-checkbox-field { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .proc-checkbox-field input { width: 16px; height: 16px; accent-color: var(--matcha); }
+  .proc-checkbox-notfound input { accent-color: var(--seal); }
+  .proc-checkbox-field span { font-size: 13px; color: var(--ink); }
+  .proc-cat-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .proc-cat-btn {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--paper); color: var(--ink); border: 1px solid var(--line); cursor: pointer; font-family: inherit;
+  }
+  .proc-cat-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .proc-photo-row { display: flex; align-items: center; gap: 12px; position: relative; }
+  .proc-photo-preview { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+  .proc-photo-remove {
+    position: absolute; top: -6px; left: 58px; width: 18px; height: 18px; border-radius: 999px;
+    background: var(--seal); color: var(--paper); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .proc-photo-remove svg { width: 11px; height: 11px; }
+  .proc-photo-btn {
+    display: flex; align-items: center; justify-content: center; width: 64px; height: 64px;
+    border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); cursor: pointer;
+  }
+  .proc-photo-btn svg { width: 20px; height: 20px; }
+  .proc-form-actions { display: flex; gap: 8px; margin-top: 2px; }
+  .proc-save-btn {
+    flex: 1; padding: 9px; border-radius: 10px; background: var(--seal); color: var(--paper);
+    font-size: 14px; font-weight: 700; border: none; cursor: pointer; font-family: inherit;
+  }
+  .proc-cancel-btn {
+    padding: 9px 16px; border-radius: 10px; background: var(--paper); color: var(--ink);
+    font-size: 14px; border: 1px solid var(--line); cursor: pointer; font-family: inherit;
+  }
+  .proc-summary {
+    display: flex; align-items: center; justify-content: space-between; padding: 0 4px;
+    font-size: 12px; color: var(--muted);
+  }
+  .proc-summary-total { color: var(--seal); font-weight: 700; }
+  .proc-empty {
+    padding: 24px; border-radius: 16px; text-align: center; background: var(--surface);
+    border: 1px dashed var(--line); color: var(--muted); font-size: 13px;
+  }
+  .proc-cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+  .proc-cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .proc-cat-head svg { width: 16px; height: 16px; color: var(--seal); }
+  .proc-cat-title { font-family: 'Shippori Mincho', serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .proc-cat-count { font-size: 11px; color: var(--muted); }
+  .proc-item-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .proc-item-row:last-child { margin-bottom: 0; }
+  .proc-item-toggle-group { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; margin-top: 2px; }
+  .proc-item-toggle { flex-shrink: 0; background: none; border: none; padding: 0; cursor: pointer; color: var(--line); }
+  .proc-item-toggle svg { width: 17px; height: 17px; }
+  .proc-item-toggle.purchased { color: var(--matcha); }
+  .proc-item-toggle.notfound { color: var(--seal); }
+  .proc-item-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .proc-item-tag { font-size: 10px; color: var(--seal); background: var(--soft); padding: 1px 6px; border-radius: 999px; font-weight: 700; }
+  .proc-item-photo { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex-shrink: 0; }
+  .proc-item-photo-placeholder {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--paper); color: #B3A987;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .proc-item-photo-placeholder svg { width: 16px; height: 16px; }
+  .proc-item-body.purchased { opacity: 0.55; }
+  .proc-item-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .proc-item-name.purchased { text-decoration: line-through; }
+  .proc-item-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .proc-item-note { font-size: 11.5px; color: var(--matcha); margin-top: 1px; }
+  .proc-item-edit, .proc-item-delete { flex-shrink: 0; padding: 6px; border-radius: 8px; background: none; border: none; color: #8C8368; cursor: pointer; }
+  .proc-item-delete { color: #B3A987; }
+  .proc-item-edit svg, .proc-item-delete svg { width: 14px; height: 14px; }
+  .proc-backup-row { display: flex; gap: 8px; }
+  .proc-backup-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .proc-backup-btn svg { width: 13px; height: 13px; }
+  .proc-item-photo, .proc-item-photo-placeholder { cursor: pointer; }
+  .proc-lightbox {
+    position: fixed; inset: 0; background: rgba(23,58,94,0.85); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .proc-lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .proc-lightbox-close {
+    position: fixed; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 999px;
+    background: rgba(255,255,255,0.15); color: var(--paper); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .proc-lightbox-close svg { width: 20px; height: 20px; }
+  .proc-confirm-overlay {
+    position: fixed; inset: 0; background: rgba(23,58,94,0.6); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .proc-confirm-box {
+    background: var(--surface); border-radius: 16px; padding: 20px; max-width: 320px; width: 100%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 12px;
+  }
+  .proc-confirm-title { font-family: 'Shippori Mincho', serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .proc-confirm-text { font-size: 13px; color: var(--muted); }
+  .proc-confirm-actions { display: flex; gap: 8px; }
+  .proc-confirm-delete-btn {
+    flex: 1; padding: 9px; border-radius: 10px; background: var(--seal); color: var(--paper);
+    font-size: 14px; font-weight: 700; border: none; cursor: pointer; font-family: inherit;
+  }
+  .proc-confirm-cancel-btn {
+    padding: 9px 16px; border-radius: 10px; background: var(--paper); color: var(--ink);
+    font-size: 14px; border: 1px solid var(--line); cursor: pointer; font-family: inherit;
+  }
+  .proc-export-excel-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 12px; border-radius: 12px; background: var(--matcha); color: var(--paper);
+    font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; font-family: inherit;
+  }
+  .proc-export-excel-btn svg { width: 14px; height: 14px; }
+  .doc-note { display:flex; align-items:flex-start; gap:8px; padding:14px; border-radius:12px; background:var(--soft); border:1px dashed var(--line); font-size:12.5px; line-height:1.6; }
+  .doc-note svg { width: 15px; height: 15px; color: var(--seal); flex-shrink: 0; margin-top: 2px; }
+
+:root{--surface:var(--card);--paper:var(--bg);--seal:var(--red);--matcha:var(--green);--muted:var(--sub)}
+.hidden{display:none !important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+#panel-procurement{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.doc-note svg{width:14px;height:14px;flex-shrink:0;margin-top:2px}
+.tabs{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;margin:0 auto;max-width:360px;display:flex;gap:4px;padding:8px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:50}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:none;background:transparent;border-radius:16px;cursor:pointer;font:700 12px inherit;font-family:inherit;color:var(--sub)}
+.tab-btn svg{width:18px;height:18px}
+.tab-btn.active{background:var(--red);color:#fff}
+.day-sel{display:flex;gap:8px;margin:16px 0 0}
+.day-sel-btn{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.day-sel-btn b{font-size:16px}
+.day-sel-btn span{font-size:11px;color:var(--sub)}
+.day-sel-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.day-sel-btn.active span{color:#fff;opacity:.9}
+.day-panel{display:none}
+.day-panel.active{display:block}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+<header>
+<div class="t">🎄 MERRY CHRISTMAS 🎄</div>
+<h1>沖繩聖誕之旅</h1>
+<p>2026/12/23 – 12/25 · 那霸</p>
+</header>
+<div class="stripe"></div>
+
+<div id="panel-itinerary" class="panel">
+<div class="hotel">🏨 住宿　<b>東橫INN 那霸旭橋站前</b><br><span style="color:var(--sub);font-size:13px">12/23 – 12/25</span><br><span style="font-size:13px">✅ 已付款 · 兩晚 ¥17,574</span></div>
+
+<div class="day-sel">
+<button class="day-sel-btn active" data-day="1"><b>12/23</b><span>週三 · 抵達</span></button>
+<button class="day-sel-btn" data-day="2"><b>12/24</b><span>週四 · 平安夜</span></button>
+<button class="day-sel-btn" data-day="3"><b>12/25</b><span>週五 · 返程</span></button>
+</div>
+<section class="day day-panel active" data-day="1">
+<h2>12/23（三）出發 <small>✈️ 抵達沖繩</small></h2>
+<div class="body">
+<div class="row"><div class="time">18:20</div><div class="what"><b>IT 232　台北(桃園) T1 → 沖繩</b><span><span class="tag">台灣虎航</span>預計 20:40 抵達那霸 · 訂位代號 C3N2TV<br>※ 時間依虎航近期同班次時刻，請以虎航 App 為準</span></div></div>
+<div class="row"><div class="time">抵達後</div><div class="what"><b>🛒 フレッシュプラザユニオン 赤嶺店</b><span><span class="tag">逛超市</span>營業：24 小時 · 赤嶺站步行約 100m</span></div></div>
+<div class="row"><div class="time">接著</div><div class="what"><b>🍜 琉球新麺 通堂 小禄本店</b><span><span class="tag">拉麵</span>營業：11:00–24:30（最後點餐 24:00）· 不定休 · 小禄站步行約 2–5 分<br>※ 各網站營業時間略有出入，請以現場為準</span></div></div>
+<div class="row"><div class="time">住宿</div><div class="what"><b>東橫INN 旭橋站前</b><span><span class="tag">輕軌</span>小禄 → 旭橋 ¥250 · 約 6 分 · Check-in<br>🚕 備案：通堂結束後若趕不上末班車，改搭計程車回飯店，約 ¥900–¥1,200</span></div></div>
+<div class="note">🚝 <b>輕軌末班車</b>：那霸空港站發的定期列車最終為 <b>23:30</b>，約 23:34 經赤嶺、約 23:35 經小禄（依車站間行車時間推算）。通堂最後點餐晚於末班車，建議 23:00 前吃完、23:20 前上車。實際時刻請查ウイレール（Yui Rail）官網。</div>
+</div>
+</section>
+
+<section class="day hot day-panel" data-day="2">
+<h2>12/24（四）平安夜 <small>🎁 全日行程</small></h2>
+<div class="body">
+<div class="row"><div class="time">08:52</div><div class="what"><b>搭 TK02：那霸商業高校(松山入口) → 瀨長島</b><span><span class="tag">巴士</span>東橫INN 旭橋站前步行約 5 分鐘到站牌 · 票價 ¥310<br>⚠️ TK02 不可使用 IC 卡：上車抽整理券，或使用信用卡<br>09:22 抵達「瀨長島ホテル ウミカジテラス」站<br>🔗 <a href="https://www.tokyobus.jp/okinawa/wp-content/themes/tokyobus-okinawa/pdf/tk0102-2026.pdf" target="_blank" rel="noopener">TK02 班次時刻表（PDF）</a></span></div></div>
+<div class="row"><div class="time">10:00</div><div class="what"><b>🥞 幸福鬆餅開始登記</b><span>瀨長島 · 登記後等 11:00 開門</span></div></div>
+<div class="row"><div class="time">11:00</div><div class="what"><b>🥞 幸福鬆餅開門</b><span>瀨長島</span></div></div>
+<div class="row"><div class="time">12:54</div><div class="what"><b>搭 TK02：瀨長島 → 赤嶺</b><span><span class="tag">巴士</span>票價 ¥150<br>⚠️ 不可使用 IC 卡：上車抽整理券，或使用信用卡<br>若趕不上 → 改搭計程車回赤嶺<br>🔗 <a href="https://www.tokyobus.jp/okinawa/wp-content/themes/tokyobus-okinawa/pdf/tk0102-2026.pdf" target="_blank" rel="noopener">TK02 班次時刻表（PDF）</a></span></div></div>
+<div class="row"><div class="time">下午</div><div class="what"><b>赤嶺站 ➡️ 古島站</b><span><span class="tag">輕軌</span>大人票價約 ¥320 · 約 17 分<br>※ 依官方運賃表推算，以售票機 / IC 實扣為準</span></div></div>
+<div class="row"><div class="time">13:30</div><div class="what"><b>出雲大社沖繩分社</b><span> ⛩️ 請領朱印</span></div></div>
+<div class="row"><div class="time">下午</div><div class="what"><b>回牧志，逛國際通</b><span>為 16:00 燒肉預留時間</span></div></div>
+<div class="row"><div class="time">16:00</div><div class="what"><b>🥩 燒肉之家和貴 那霸國際通店</b><span><span class="tag r">已確定</span>2 位 · 那霸市 〒900-0014<br>取消政策：請提前 24 小時取消</span></div></div>
+<div class="row"><div class="time">22:00</div><div class="what"><b>🐖 Okinawa TONKATSU Dining<br>Shimabutaya Kumoji（阿古豬）</b><span><span class="tag r">已確定</span>2 位 · 確認號碼 ZXE3XF · 訂位人 Lynn, Huang</span></div></div>
+<div class="row"><div class="time">住宿</div><div class="what"><b>東橫INN 旭橋站前</b><span>第二晚住宿</span></div></div>
+</div>
+</section>
+
+<section class="day day-panel" data-day="3">
+<h2>12/25（五）聖誕節 <small>🏠 返程</small></h2>
+<div class="body">
+<div class="row"><div class="time">09:45</div><div class="what"><b>IT 231　沖繩 → 台北(桃園) T1</b><span><span class="tag">台灣虎航</span>預計 10:20 抵達桃園 · 訂位代號 C3N2TV<br>※ 早班機，建議 7:30 前抵達那霸機場；時間請以虎航 App 為準</span></div></div>
+</div>
+</section>
+
+</div>
+  <div id="panel-procurement" class="panel hidden">
+    <div class="proc-toolbar">
+      <button id="proc-toggle-form" class="proc-add-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        新增代購項目
+      </button>
+    </div>
+    <div class="proc-toolbar">
+      <select id="proc-filter" class="proc-filter-select proc-filter-flex">
+        <option value="全部">全部分類</option>
+        <option value="藥妝">藥妝</option>
+        <option value="動漫">動漫</option>
+        <option value="食品">食品</option>
+        <option value="其他">其他</option>
+      </select>
+      <select id="proc-filter-requester" class="proc-filter-select proc-filter-flex">
+        <option value="全部">全部委託人</option>
+      </select>
+    </div>
+
+    <div id="proc-form" class="card proc-form hidden">
+      <div id="proc-form-title" class="proc-form-title">新增代購項目</div>
+      <label class="proc-field">
+        <span>品名</span>
+        <input id="proc-name" type="text" placeholder="例：曼秀雷敦 AD 乳液" />
+      </label>
+      <div class="proc-row">
+        <label class="proc-field" style="width:70px;">
+          <span>數量</span>
+          <input id="proc-qty" type="number" min="1" value="1" />
+        </label>
+        <label class="proc-field" style="width:90px;">
+          <span>金額（円）</span>
+          <input id="proc-price" type="number" min="0" placeholder="0" />
+        </label>
+        <label class="proc-field" style="flex:1;">
+          <span>委託人</span>
+          <input id="proc-requester" type="text" placeholder="例：媽媽" />
+        </label>
+      </div>
+      <label class="proc-field">
+        <span>分類</span>
+        <div id="proc-cat-group" class="proc-cat-group">
+          <button type="button" class="proc-cat-btn active" data-cat="藥妝">藥妝</button>
+          <button type="button" class="proc-cat-btn" data-cat="動漫">動漫</button>
+          <button type="button" class="proc-cat-btn" data-cat="食品">食品</button>
+          <button type="button" class="proc-cat-btn" data-cat="其他">其他</button>
+        </div>
+      </label>
+      <label class="proc-field">
+        <span>備註（選填）</span>
+        <input id="proc-note" type="text" placeholder="例：藍色包裝、大瓶裝" />
+      </label>
+      <div class="proc-checkbox-row">
+        <label class="proc-checkbox-field">
+          <input id="proc-purchased" type="checkbox" />
+          <span>已購買</span>
+        </label>
+        <label class="proc-checkbox-field proc-checkbox-notfound">
+          <input id="proc-notfound" type="checkbox" />
+          <span>沒買到</span>
+        </label>
+      </div>
+      <label class="proc-field">
+        <span>照片（選填）</span>
+        <div class="proc-photo-row">
+          <img id="proc-photo-preview" class="proc-photo-preview hidden" alt="" />
+          <button id="proc-photo-remove" type="button" class="proc-photo-remove hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <label id="proc-photo-btn" class="proc-photo-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+            <input id="proc-photo-input" type="file" accept="image/*" style="display:none" />
+          </label>
+        </div>
+      </label>
+      <div class="proc-form-actions">
+        <button id="proc-save" class="proc-save-btn">儲存</button>
+        <button id="proc-cancel" class="proc-cancel-btn">取消</button>
+      </div>
+    </div>
+
+    <div id="proc-summary" class="proc-summary hidden">
+      <span id="proc-summary-count"></span>
+      <span id="proc-summary-total" class="proc-summary-total"></span>
+    </div>
+    <div id="proc-empty" class="proc-empty hidden">目前還沒有代購項目，點上面「新增代購項目」開始記錄。</div>
+    <div id="proc-list"></div>
+
+    <button id="proc-export-excel" class="proc-export-excel-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>
+      匯出成 Excel
+    </button>
+
+    <div class="proc-backup-row">
+      <button id="proc-export" class="proc-backup-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>
+        匯出備份
+      </button>
+      <label class="proc-backup-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        匯入備份
+        <input id="proc-import" type="file" accept="application/json" style="display:none" />
+      </label>
+    </div>
+    <div class="doc-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>清單會存在這台裝置的瀏覽器裡。建議出發前用「匯出備份」多存一份 JSON 檔在手機裡，換裝置或清除瀏覽器資料前也記得先備份。</span>
+    </div>
+  </div>
+
+  <div id="proc-lightbox" class="proc-lightbox hidden">
+    <img id="proc-lightbox-img" src="" alt="" />
+    <button id="proc-lightbox-close" class="proc-lightbox-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div id="proc-confirm" class="proc-confirm-overlay hidden">
+    <div id="proc-confirm-box" class="proc-confirm-box">
+      <div class="proc-confirm-title">確認刪除？</div>
+      <div id="proc-confirm-text" class="proc-confirm-text"></div>
+      <div class="proc-confirm-actions">
+        <button id="proc-confirm-delete" class="proc-confirm-delete-btn">刪除</button>
+        <button id="proc-confirm-cancel" class="proc-confirm-cancel-btn">取消</button>
+      </div>
+    </div>
+  </div>
+<div class="stripe"></div>
+<footer>🎅 旅途愉快，聖誕快樂！</footer>
+</main>
+<nav class="tabs"><button class="tab-btn active" data-tab="itinerary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg>行程</button><button class="tab-btn" data-tab="procurement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8V21"/><path d="M3 12h18"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>代購</button></nav>
+<script>document.querySelectorAll('.day-sel-btn').forEach(function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-day');
+document.querySelectorAll('.day-sel-btn').forEach(function(x){x.classList.toggle('active',x===b)});
+document.querySelectorAll('.day-panel').forEach(function(s){s.classList.toggle('active',s.getAttribute('data-day')===d)})})});
+
+document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+['itinerary','procurement'].forEach(function(t){var p=document.getElementById('panel-'+t);if(p)p.classList.toggle('hidden',t!==b.getAttribute('data-tab'))});
+window.scrollTo(0,0)})});
+  // ---- Procurement list (代購清單) ----
+  (function () {
+    var STORAGE_KEY = 'okinawa-procurement-items-v1';
+    var CATEGORIES = ['藥妝', '動漫', '食品', '其他'];
+    var currentCategory = '藥妝';
+    var currentPhoto = null;
+    var editingId = null;
+
+    var formEl = document.getElementById('proc-form');
+    var formTitleEl = document.getElementById('proc-form-title');
+    var toggleBtn = document.getElementById('proc-toggle-form');
+    var cancelBtn = document.getElementById('proc-cancel');
+    var saveBtn = document.getElementById('proc-save');
+    var listEl = document.getElementById('proc-list');
+    var emptyEl = document.getElementById('proc-empty');
+    var summaryEl = document.getElementById('proc-summary');
+    var summaryCountEl = document.getElementById('proc-summary-count');
+    var summaryTotalEl = document.getElementById('proc-summary-total');
+    var filterSelect = document.getElementById('proc-filter');
+    var filterRequesterSelect = document.getElementById('proc-filter-requester');
+    var nameInput = document.getElementById('proc-name');
+    var qtyInput = document.getElementById('proc-qty');
+    var priceInput = document.getElementById('proc-price');
+    var requesterInput = document.getElementById('proc-requester');
+    var noteInput = document.getElementById('proc-note');
+    var purchasedInput = document.getElementById('proc-purchased');
+    var notFoundInput = document.getElementById('proc-notfound');
+    var photoInput = document.getElementById('proc-photo-input');
+    var photoPreview = document.getElementById('proc-photo-preview');
+    var photoRemoveBtn = document.getElementById('proc-photo-remove');
+    var photoBtn = document.getElementById('proc-photo-btn');
+    var exportBtn = document.getElementById('proc-export');
+    var importInput = document.getElementById('proc-import');
+
+    function loadItems() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.error('save failed', e);
+      }
+    }
+
+    function resizeImage(file, maxDim, cb) {
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var width = img.width, height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+            else { width = Math.round(width * maxDim / height); height = maxDim; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          cb(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function esc(s) {
+      var d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function render() {
+      var allItems = loadItems();
+
+      // repopulate requester filter options, preserving current selection if still valid
+      var requesters = Array.from(new Set(allItems.map(function (it) { return it.requester; }).filter(function (r) { return r && r.trim(); })));
+      var prevRequesterVal = filterRequesterSelect.value;
+      filterRequesterSelect.innerHTML = '<option value="全部">全部委託人</option>' +
+        requesters.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('');
+      filterRequesterSelect.value = requesters.indexOf(prevRequesterVal) >= 0 ? prevRequesterVal : '全部';
+
+      var filterVal = filterSelect.value;
+      var requesterVal = filterRequesterSelect.value;
+      var items = allItems
+        .filter(function (it) { return filterVal === '全部' || it.category === filterVal; })
+        .filter(function (it) { return requesterVal === '全部' || it.requester === requesterVal; });
+
+      listEl.innerHTML = '';
+      CATEGORIES.forEach(function (cat) {
+        var list = items.filter(function (it) { return it.category === cat; })
+          .sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-Hant'); });
+        if (list.length === 0) return;
+        var card = document.createElement('div');
+        card.className = 'proc-cat-card';
+        var head = document.createElement('div');
+        head.className = 'proc-cat-head';
+        head.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="proc-cat-title">' + esc(cat) + '</span><span class="proc-cat-count">（' + list.length + '）</span>';
+        card.appendChild(head);
+        list.forEach(function (it) {
+          var row = document.createElement('div');
+          row.className = 'proc-item-row';
+          var dimmed = it.purchased || it.notFound;
+          var photoHtml = it.photo
+            ? '<img class="proc-item-photo proc-item-photo-click" data-photo="' + it.photo + '" src="' + it.photo + '" alt="" style="' + (dimmed ? 'opacity:.5' : '') + '">'
+            : '<div class="proc-item-photo-placeholder" style="' + (dimmed ? 'opacity:.5' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>';
+          var priceText = (it.price !== '' && it.price != null) ? '・¥' + Number(it.price).toLocaleString() : '';
+          var metaText = '數量 ' + esc(String(it.qty)) + (it.requester ? '・委託人：' + esc(it.requester) : '') + priceText;
+          var noteHtml = it.note ? '<div class="proc-item-note">' + esc(it.note) + '</div>' : '';
+          var notFoundTag = it.notFound ? '<span class="proc-item-tag">沒買到</span>' : '';
+          var checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+          var circleIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>';
+          row.innerHTML =
+            '<button class="proc-item-toggle' + (it.purchased ? ' purchased' : '') + '" data-id="' + it.id + '" data-action="purchased" title="已購買">' + (it.purchased ? checkIcon : circleIcon) + '</button>' +
+            photoHtml +
+            '<div class="proc-item-body' + (dimmed ? ' purchased' : '') + '" style="flex:1;min-width:0;"><div class="proc-item-name-row"><span class="proc-item-name' + (dimmed ? ' purchased' : '') + '">' + esc(it.name) + '</span>' + notFoundTag + '</div><div class="proc-item-meta">' + metaText + '</div>' + noteHtml + '</div>' +
+            '<button class="proc-item-edit" data-id="' + it.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>' +
+            '<button class="proc-item-delete" data-id="' + it.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+          card.appendChild(row);
+        });
+        listEl.appendChild(card);
+      });
+
+      emptyEl.classList.toggle('hidden', items.length > 0);
+      emptyEl.textContent = allItems.length === 0 ? '目前還沒有代購項目，點上面「新增代購項目」開始記錄。' : '此分類目前沒有項目。';
+
+      var totalAmount = items.reduce(function (sum, it) { return sum + (Number(it.price) || 0) * (Number(it.qty) || 1); }, 0);
+      summaryEl.classList.toggle('hidden', items.length === 0);
+      exportExcelBtn.classList.toggle('hidden', allItems.length === 0);
+      var summaryLabel = (filterVal === '全部' ? '全部分類' : filterVal) + (requesterVal !== '全部' ? '・' + requesterVal : '');
+      summaryCountEl.textContent = summaryLabel + ' 共 ' + items.length + ' 項';
+      summaryTotalEl.textContent = totalAmount > 0 ? '合計 ¥' + totalAmount.toLocaleString() : '';
+
+      listEl.querySelectorAll('.proc-item-photo-click').forEach(function (img) {
+        img.addEventListener('click', function () {
+          openLightbox(img.getAttribute('data-photo'));
+        });
+      });
+      listEl.querySelectorAll('.proc-item-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-id');
+          var next = loadItems().map(function (it) {
+            if (it.id !== id) return it;
+            return Object.assign({}, it, { purchased: !it.purchased, notFound: false });
+          });
+          saveItems(next);
+          render();
+        });
+      });
+      listEl.querySelectorAll('.proc-item-delete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-id');
+          var it = loadItems().find(function (x) { return x.id === id; });
+          if (it) openConfirmDelete(it);
+        });
+      });
+      listEl.querySelectorAll('.proc-item-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-id');
+          var it = loadItems().find(function (x) { return x.id === id; });
+          if (!it) return;
+          startEdit(it);
+        });
+      });
+    }
+
+    function resetForm() {
+      nameInput.value = '';
+      qtyInput.value = '1';
+      priceInput.value = '';
+      requesterInput.value = '';
+      noteInput.value = '';
+      purchasedInput.checked = false;
+      notFoundInput.checked = false;
+      currentPhoto = null;
+      currentCategory = '藥妝';
+      editingId = null;
+      formTitleEl.textContent = '新增代購項目';
+      photoPreview.classList.add('hidden');
+      photoRemoveBtn.classList.add('hidden');
+      photoBtn.classList.remove('hidden');
+      document.querySelectorAll('.proc-cat-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-cat') === currentCategory);
+      });
+    }
+
+    function startEdit(it) {
+      nameInput.value = it.name;
+      qtyInput.value = it.qty;
+      priceInput.value = (it.price !== '' && it.price != null) ? it.price : '';
+      requesterInput.value = it.requester || '';
+      noteInput.value = it.note || '';
+      purchasedInput.checked = !!it.purchased;
+      notFoundInput.checked = !!it.notFound;
+      currentPhoto = it.photo || null;
+      currentCategory = it.category;
+      editingId = it.id;
+      formTitleEl.textContent = '編輯代購項目';
+      document.querySelectorAll('.proc-cat-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-cat') === currentCategory);
+      });
+      if (currentPhoto) {
+        photoPreview.src = currentPhoto;
+        photoPreview.classList.remove('hidden');
+        photoRemoveBtn.classList.remove('hidden');
+        photoBtn.classList.add('hidden');
+      } else {
+        photoPreview.classList.add('hidden');
+        photoRemoveBtn.classList.add('hidden');
+        photoBtn.classList.remove('hidden');
+      }
+      formEl.classList.remove('hidden');
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      if (!formEl.classList.contains('hidden') && !editingId) {
+        formEl.classList.add('hidden');
+        return;
+      }
+      resetForm();
+      formEl.classList.remove('hidden');
+    });
+    cancelBtn.addEventListener('click', function () {
+      formEl.classList.add('hidden');
+      resetForm();
+    });
+
+    filterSelect.addEventListener('change', render);
+    filterRequesterSelect.addEventListener('change', render);
+
+    purchasedInput.addEventListener('change', function () {
+      if (purchasedInput.checked) notFoundInput.checked = false;
+    });
+    notFoundInput.addEventListener('change', function () {
+      if (notFoundInput.checked) purchasedInput.checked = false;
+    });
+
+    document.querySelectorAll('.proc-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.proc-cat-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+
+    photoInput.addEventListener('change', function () {
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      resizeImage(file, 500, function (dataUrl) {
+        currentPhoto = dataUrl;
+        photoPreview.src = dataUrl;
+        photoPreview.classList.remove('hidden');
+        photoRemoveBtn.classList.remove('hidden');
+        photoBtn.classList.add('hidden');
+      });
+    });
+    photoRemoveBtn.addEventListener('click', function () {
+      currentPhoto = null;
+      photoInput.value = '';
+      photoPreview.classList.add('hidden');
+      photoRemoveBtn.classList.add('hidden');
+      photoBtn.classList.remove('hidden');
+    });
+
+    saveBtn.addEventListener('click', function () {
+      var name = nameInput.value.trim();
+      if (!name) { nameInput.focus(); return; }
+      var items = loadItems();
+      var priceVal = priceInput.value === '' ? '' : Number(priceInput.value);
+      if (editingId) {
+        items = items.map(function (it) {
+          if (it.id !== editingId) return it;
+          return Object.assign({}, it, {
+            name: name, qty: Number(qtyInput.value) || 1, price: priceVal,
+            requester: requesterInput.value.trim(), category: currentCategory,
+            note: noteInput.value.trim(), photo: currentPhoto, purchased: purchasedInput.checked, notFound: notFoundInput.checked,
+          });
+        });
+      } else {
+        items.push({
+          id: Date.now().toString(36),
+          name: name,
+          qty: Number(qtyInput.value) || 1,
+          price: priceVal,
+          requester: requesterInput.value.trim(),
+          category: currentCategory,
+          note: noteInput.value.trim(),
+          photo: currentPhoto,
+          purchased: purchasedInput.checked,
+          notFound: notFoundInput.checked,
+        });
+      }
+      saveItems(items);
+      formEl.classList.add('hidden');
+      resetForm();
+      render();
+    });
+
+    exportBtn.addEventListener('click', function () {
+      var items = loadItems();
+      var blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '代購清單備份.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importInput.addEventListener('change', function () {
+      var file = importInput.files && importInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          var parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            saveItems(parsed);
+            render();
+          }
+        } catch (err) {
+          console.error('invalid backup file', err);
+        }
+      };
+      reader.readAsText(file);
+      importInput.value = '';
+    });
+
+    var lightboxEl = document.getElementById('proc-lightbox');
+    var lightboxImg = document.getElementById('proc-lightbox-img');
+    var lightboxClose = document.getElementById('proc-lightbox-close');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxEl.classList.remove('hidden');
+    }
+    function closeLightbox() {
+      lightboxEl.classList.add('hidden');
+      lightboxImg.src = '';
+    }
+    lightboxEl.addEventListener('click', closeLightbox);
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    // ---- delete confirmation ----
+    var confirmOverlay = document.getElementById('proc-confirm');
+    var confirmBox = document.getElementById('proc-confirm-box');
+    var confirmText = document.getElementById('proc-confirm-text');
+    var confirmDeleteBtn = document.getElementById('proc-confirm-delete');
+    var confirmCancelBtn = document.getElementById('proc-confirm-cancel');
+    var pendingDeleteId = null;
+
+    function openConfirmDelete(it) {
+      pendingDeleteId = it.id;
+      confirmText.textContent = '將刪除「' + it.name + '」，此動作無法復原。';
+      confirmOverlay.classList.remove('hidden');
+    }
+    function closeConfirmDelete() {
+      pendingDeleteId = null;
+      confirmOverlay.classList.add('hidden');
+    }
+    confirmOverlay.addEventListener('click', closeConfirmDelete);
+    confirmBox.addEventListener('click', function (e) { e.stopPropagation(); });
+    confirmCancelBtn.addEventListener('click', closeConfirmDelete);
+    confirmDeleteBtn.addEventListener('click', function () {
+      if (!pendingDeleteId) return;
+      var next = loadItems().filter(function (it) { return it.id !== pendingDeleteId; });
+      saveItems(next);
+      closeConfirmDelete();
+      render();
+    });
+
+    // ---- Excel (CSV) export ----
+    var exportExcelBtn = document.getElementById('proc-export-excel');
+    function csvEscape(val) {
+      var s = String(val == null ? '' : val);
+      if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+    exportExcelBtn.addEventListener('click', function () {
+      var allItems = loadItems();
+      var header = ['品名', '數量', '單價', '小計', '委託人', '分類', '狀態', '備註'];
+      var rows = allItems.map(function (it) {
+        var price = (it.price !== '' && it.price != null) ? it.price : '';
+        var subtotal = price !== '' ? Number(price) * (Number(it.qty) || 1) : '';
+        var status = it.notFound ? '沒買到' : (it.purchased ? '已購買' : '未購買');
+        return [it.name, it.qty, price, subtotal, it.requester || '', it.category, status, it.note || ''];
+      });
+      var csv = [header].concat(rows).map(function (row) {
+        return row.map(csvEscape).join(',');
+      }).join('\r\n');
+      var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '代購清單.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  })();
+(function(){var s=document.getElementById('snow'),c=['❄','✦','❅'];
+for(var i=0;i<18;i++){var e=document.createElement('i');e.textContent=c[i%3];
+e.style.left=(Math.random()*100)+'%';e.style.fontSize=(10+Math.random()*14)+'px';
+e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*15)+'s';s.appendChild(e);}})();
+</script>
+</body>
+</html>
